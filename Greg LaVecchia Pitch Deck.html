@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greg — the arena doors are wide open</title>
+<meta name="description" content="Everett, 17, Tenafly. 17k followers, 3.7M likes, and 129k likes with 1M+ views on clips of Greg LaVecchia. Three free clips to start.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8EF; --ink:#101410; --green:#08482D; --mint:#DAE7C7; --sage:#7FA66A;
+  --sub:#5E5E61; --card:#FFFFFF; --line:rgba(8,72,45,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--mint)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:34px 0 26px;text-align:center;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hero::before{width:520px;height:520px;background:rgba(127,166,106,.28);top:-260px;left:-160px}
+.hero::after{width:460px;height:460px;background:rgba(244,183,196,.35);top:-180px;right:-140px}
+.topbar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;padding:0 24px;font-size:14px;font-weight:600;color:var(--green)}
+.topbar .mark{display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.topbar .where{font-weight:500;color:var(--sub)}
+.badge{position:relative;z-index:3;display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--green);
+  font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;margin-top:44px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{position:relative;z-index:3;font-family:"Inter Tight",sans-serif;font-weight:700;letter-spacing:-.035em;
+  font-size:clamp(44px,7.4vw,96px);line-height:1.02;margin-top:26px}
+h1 .line2{letter-spacing:-.022em;color:var(--green)}
+.sub{position:relative;z-index:3;color:var(--sub);font-size:clamp(16px,2vw,20.5px);line-height:1.55;max-width:640px;margin:24px auto 0;padding:0 20px}
+.sub b{color:var(--ink);font-weight:600}
+
+/* curved phone carousel */
+.band{position:relative;z-index:2;margin-top:34px;height:clamp(280px,34vw,430px);cursor:grab;touch-action:pan-y;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.band.dragging{cursor:grabbing}
+.phone{position:absolute;top:0;left:0;will-change:transform,clip-path;user-select:none;-webkit-user-select:none;--cw:170px}
+.phone .art{position:absolute;inset:0;overflow:hidden;background:var(--green);pointer-events:none}
+.phone img{position:absolute;top:0;left:0;width:100%;height:60%;object-fit:cover;display:block;-webkit-user-drag:none}
+.phone .rank{position:absolute;top:calc(var(--cw)*.055);left:calc(var(--cw)*.055);background:rgba(218,231,199,.92);color:var(--green);
+  font-weight:800;font-size:calc(var(--cw)*.072);letter-spacing:.02em;padding:calc(var(--cw)*.022) calc(var(--cw)*.05);border-radius:999px;line-height:1}
+.phone .play{position:absolute;right:calc(var(--cw)*.055);top:calc(var(--cw)*.055);width:calc(var(--cw)*.17);height:calc(var(--cw)*.17);border-radius:50%;
+  background:rgba(255,255,255,.34);backdrop-filter:blur(4px);display:grid;place-items:center}
+.phone .play svg{width:42%;height:42%;margin-left:8%}
+.phone .stats-panel{position:absolute;left:0;right:0;bottom:0;height:40%;background:var(--green);color:#F5F8EF;
+  display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--cw)*.09);gap:calc(var(--cw)*.045)}
+.phone .row{display:flex;align-items:baseline;gap:calc(var(--cw)*.045);line-height:1;white-space:nowrap}
+.phone .row svg{width:calc(var(--cw)*.085);height:calc(var(--cw)*.085);flex:none;align-self:center}
+.phone .num{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:calc(var(--cw)*.128)}
+.phone .lab{font-size:calc(var(--cw)*.066);font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(218,231,199,.85)}
+.phone .divider{height:1px;background:rgba(218,231,199,.28)}
+
+/* handwritten notes */
+.note{position:absolute;z-index:4;font-family:Caveat,cursive;font-weight:700;color:var(--green);pointer-events:none;line-height:1.05}
+.note.all-you{right:6%;top:310px;font-size:34px;transform:rotate(10deg);text-align:left}
+.note.zero{left:50%;margin-left:-270px;bottom:112px;font-size:30px;transform:rotate(-7deg)}
+.note svg{display:block;overflow:visible}
+.note path{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.doodle{position:absolute;z-index:3;left:11%;top:400px;font-family:Caveat,cursive;font-size:40px;color:var(--sage);transform:rotate(-12deg);pointer-events:none}
+
+.cta-row{position:relative;z-index:3;margin-top:6px;padding-bottom:34px}
+.cta{display:inline-grid;place-items:center;border:1.6px dashed var(--green);border-radius:999px;padding:8px}
+.cta a{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#F5F8EF;text-decoration:none;
+  font-weight:700;font-size:17px;padding:16px 34px;border-radius:999px;transition:transform .2s,background .2s;min-height:56px}
+.cta a:hover{background:#0B5C39;transform:translateY(-2px)}
+.cta-note{margin-top:14px;color:var(--sub);font-size:14.5px;padding:0 20px}
+
+/* ---------- sections ---------- */
+section{padding:74px 0}
+.kicker{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:var(--green);transform:rotate(-2deg);display:inline-block}
+h2{font-family:"Inter Tight",sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(32px,4.6vw,54px);line-height:1.06;margin-top:8px;max-width:820px}
+h2 .grn{color:var(--green)}
+.lede{color:var(--sub);font-size:18px;line-height:1.6;max-width:680px;margin-top:16px}
+.lede b{color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+.stat .n{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(34px,4vw,50px);color:var(--green);line-height:1}
+.stat .l{margin-top:10px;color:var(--sub);font-size:14.5px;line-height:1.45}
+.stat.hero-stat{background:var(--green);border-color:var(--green)}
+.stat.hero-stat .n{color:#fff}.stat.hero-stat .l{color:rgba(245,248,239,.82)}
+
+/* booty-band beginnings */
+.lore{position:relative;background:linear-gradient(135deg,#fff 0%,#EFF5E4 58%,#FBEDEF 100%);border:1px solid var(--line);
+  border-radius:30px;padding:clamp(28px,4.5vw,48px);overflow:hidden}
+.lore::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(244,183,196,.32);
+  filter:blur(55px);right:-130px;top:-160px;pointer-events:none}
+.lore>*{position:relative;z-index:2}
+.lore-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.lore-head h2{max-width:640px}
+.lore-note{font-family:Caveat,cursive;font-weight:700;font-size:29px;line-height:1.05;color:var(--green);
+  transform:rotate(3deg);max-width:210px;text-align:right}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:38px}
+.step{padding:24px 22px 4px 0;border-top:2px dashed rgba(8,72,45,.28);position:relative}
+.step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--green)}
+.step+.step{padding-left:22px}
+.step .big{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(30px,3.4vw,44px);
+  color:var(--green);line-height:1}
+.step h3{font-family:"Inter Tight",sans-serif;font-size:18px;letter-spacing:-.02em;margin-top:12px;line-height:1.25}
+.step p{color:var(--sub);font-size:14.5px;line-height:1.55;margin-top:8px}
+.step p b{color:var(--ink)}
+.lore-quote{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.lore-quote blockquote{font-family:"Inter Tight",sans-serif;font-weight:700;letter-spacing:-.025em;
+  font-size:clamp(23px,3vw,34px);line-height:1.15;color:var(--green)}
+.lore-quote .who{color:var(--sub);font-size:14px;font-weight:600}
+.lore-src{margin-top:16px;font-size:12.5px;color:var(--sub)}
+.lore-src a{color:var(--green);font-weight:600;text-decoration:none;padding:6px 2px;display:inline-block}
+
+.noticed{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.notice .leaf-ic{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;margin-bottom:16px}
+.notice h3{font-family:"Inter Tight",sans-serif;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.notice p{color:var(--sub);font-size:15px;line-height:1.6;margin-top:9px}
+.notice p b{color:var(--ink)}
+
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.plan-card{border-radius:26px;padding:32px 30px}
+.plan-card.now{background:#fff;border:1px solid var(--line)}
+.plan-card.with{background:var(--green);color:#F5F8EF}
+.plan-card .tag{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.plan-card h3{font-family:"Inter Tight",sans-serif;font-size:26px;letter-spacing:-.02em;margin-top:10px;line-height:1.2}
+.plan-card ul{list-style:none;margin-top:18px;display:grid;gap:12px;font-size:15.5px;line-height:1.55}
+.plan-card.now li{color:var(--sub)} .plan-card.now li b{color:var(--ink)}
+.plan-card li{padding-left:26px;position:relative}
+.plan-card li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--sage)}
+.plan-card.with li::before{background:var(--mint)}
+
+.me{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start;margin-top:8px}
+.me p{color:var(--sub);font-size:17.5px;line-height:1.65;margin-top:16px;max-width:600px}
+.me p b{color:var(--ink)}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fact .n{font-family:"Inter Tight",sans-serif;font-weight:800;color:var(--green);font-size:22px;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
+.fact .t{color:var(--sub);font-size:14.5px;line-height:1.5}
+
+.ask{background:var(--green);color:#F5F8EF;border-radius:34px;padding:clamp(38px,6vw,72px);text-align:center;position:relative;overflow:hidden}
+.ask::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:rgba(218,231,199,.16);filter:blur(60px);top:-240px;right:-120px}
+.ask .kicker{color:var(--mint)}
+.ask h2{margin-left:auto;margin-right:auto;color:#fff;position:relative;z-index:2}
+.ask p{color:rgba(245,248,239,.85);font-size:17.5px;line-height:1.6;max-width:560px;margin:18px auto 0;position:relative;z-index:2}
+.ask .cta{border-color:rgba(218,231,199,.7);margin-top:32px;position:relative;z-index:2}
+.ask .cta a{background:#F5F8EF;color:var(--green)}
+.ask .cta a:hover{background:#fff}
+.sign{margin-top:30px;font-size:15px;color:rgba(245,248,239,.8);position:relative;z-index:2;line-height:1.7}
+.sign b{color:#fff}
+footer{padding:34px 20px 52px;text-align:center;color:var(--sub);font-size:13.5px;line-height:1.6}
+footer a{color:var(--green);font-weight:600;text-decoration:none;padding:8px 4px;display:inline-block}
+
+/* entrance + reveal */
+.rise{opacity:0;transform:translateY(26px);filter:blur(8px)}
+body.ready .rise{animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .timeline{grid-template-columns:1fr 1fr;gap:26px 0}
+  .lore-note{text-align:left;transform:rotate(-2deg)}
+  .stats{grid-template-columns:1fr 1fr}
+  .noticed{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+  .me{grid-template-columns:1fr;gap:28px}
+  .note.all-you{display:none}
+  .doodle{display:none}
+  .note.zero{position:relative;left:auto;bottom:auto;margin:10px auto 0;display:block;text-align:center;transform:rotate(-4deg)}
+  .note.zero svg{display:none}
+  section{padding:54px 0}
+}
+@media (max-width:560px){
+  .timeline{grid-template-columns:1fr;gap:22px}
+  .step,.step+.step{padding:22px 0 0}
+}
+@media print{.reveal,.rise{opacity:1!important;transform:none!important;filter:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.reveal{opacity:1;transform:none;filter:none;animation:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="topbar rise" style="--d:.05s">
+    <span class="mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 4 10 4 19c0 .6.1 1 .2 1.4C5.6 14 10 9.4 16 7c-5 3.4-9 8-10.6 13.4.5.1 1.1.2 1.7.2C15.6 20.6 20 14.4 20 4Z" fill="#08482D"/></svg>
+      everett, for greg
+    </span>
+    <span class="where">tenafly, nj</span>
+  </div>
+
+  <div class="badge rise" style="--d:.2s"><span class="dot"></span>129k likes &middot; 1M+ views on your clips already</div>
+
+  <h1>
+    <span class="rise" style="--d:.32s;display:block">The arena doors</span>
+    <span class="rise line2" style="--d:.45s;display:block">are wide open.</span>
+  </h1>
+
+  <p class="sub rise" style="--d:.6s">You said that. I believed it. I&rsquo;m <b>Everett, 17, from Tenafly</b> — <b>17k followers, 3.7M likes</b> clipping founders every single day, and clips of you on my page have already done <b>129k likes and over a million views</b>. This is me taking my moonshot.</p>
+
+  <div class="doodle" aria-hidden="true">//</div>
+  <div class="note all-you rise" style="--d:1s" aria-hidden="true">all you, greg
+    <svg width="90" height="86" viewBox="0 0 90 86"><path d="M14 4 C 8 34, 22 62, 58 76 M58 76 l-14 -2 M58 76 l-4 -13"/></svg>
+  </div>
+
+  <div class="band rise" id="band" style="--d:.75s" aria-label="Eighteen real clips of Greg from Everett's page, each with its likes and views. Drag to scroll."></div>
+
+  <div class="note zero rise" style="--d:1.05s" aria-hidden="true">zero cost to start
+    <svg width="70" height="44" viewBox="0 0 70 44"><path d="M6 6 C 26 30, 44 34, 62 30 M62 30 l-13 -3 M62 30 l-6 -11"/></svg>
+  </div>
+
+  <div class="cta-row rise" style="--d:.9s">
+    <span class="cta"><a href="#ask">I&rsquo;ll make you 3 free clips
+      <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></span>
+    <p class="cta-note">drag the phones — 18 real clips of you, real numbers on every one</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="reveal" style="padding-top:26px">
+    <span class="kicker">the proof, first</span>
+    <h2>I&rsquo;m not asking you to <span class="grn">bet on potential.</span></h2>
+    <p class="lede">Your clips already travel on my page. I just want to make them <b>for you, every day,</b> instead of hoping you notice.</p>
+    <div class="stats">
+      <div class="stat hero-stat"><div class="n">129k</div><div class="l">likes total on my 18 clips of you, cut exactly how I&rsquo;d cut yours</div></div>
+      <div class="stat"><div class="n">17k</div><div class="l">followers, built posting founder clips every single day</div></div>
+      <div class="stat"><div class="n">3.7M</div><div class="l">likes across the page — short-form is my whole thing</div></div>
+      <div class="stat"><div class="n">1M+</div><div class="l">views on those same clips — your face already travels on my page</div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="lore">
+      <div class="lore-head">
+        <div>
+          <span class="kicker">before bloom, there were booty bands</span>
+          <h2>I know the <span class="grn">attic era.</span></h2>
+        </div>
+        <p class="lore-note">not just the greens era —<br>the mari fitness era</p>
+      </div>
+      <div class="timeline">
+        <article class="step">
+          <div class="big">$5</div>
+          <h3>A PDF at Barnes &amp; Noble</h3>
+          <p>You and Mari built the first workout guide there, sold it <b>through Instagram DMs</b>, took payment on <b>PayPal</b>, emailed it by hand.</p>
+        </article>
+        <article class="step">
+          <div class="big">900</div>
+          <h3>Cotton bands, one attic</h3>
+          <p>First physical product: 900 fabric booty bands shipped to <b>Mari&rsquo;s dad&rsquo;s house</b>, hand-packed in the attic with a <b>handwritten note in every order</b>. Gone in a few hours.</p>
+        </article>
+        <article class="step">
+          <div class="big">1M+</div>
+          <h3>Bands, and a wing in Pakistan</h3>
+          <p>It scaled past <b>a million bands</b> — far enough that the plant in Pakistan had a whole <b>&ldquo;Mari Fitness wing&rdquo;</b> heat-pressing your logo.</p>
+        </article>
+        <article class="step">
+          <div class="big">2019</div>
+          <h3>The bands bankrolled Bloom</h3>
+          <p>Every dollar from guides and bands got funneled into growing Mari&rsquo;s page, then into Bloom. <b>Start scrappy, earn the scale.</b></p>
+        </article>
+      </div>
+      <div class="lore-quote">
+        <blockquote>&ldquo;That was the sugar daddy to Bloom.&rdquo;</blockquote>
+        <span class="who">— you, on the booty bands</span>
+      </div>
+      <p class="lore-src">the lore, sourced: <a href="https://www.inc.com/sydney-sladovnik/how-an-army-of-tiktokers-drove-12-billion-video-views-for-my-company.html" target="_blank" rel="noopener">Inc.</a> · <a href="https://podscripts.co/podcasts/pursuit-of-wellness/the-story-of-bloom-nutrition-building-your-dream-life-financial-success-grit-failures-sacrifice-w-mari-greg" target="_blank" rel="noopener">Pursuit of Wellness</a></p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <span class="kicker">stuff i actually noticed</span>
+    <h2>Bloom was built the way <span class="grn">I&rsquo;m trying to build this.</span></h2>
+    <div class="noticed">
+      <article class="notice">
+        <div class="leaf-ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 4 10 4 19c0 .6.1 1 .2 1.4C5.6 14 10 9.4 16 7c-5 3.4-9 8-10.6 13.4.5.1 1.1.2 1.7.2C15.6 20.6 20 14.4 20 4Z" fill="#08482D"/></svg></div>
+        <h3>&ldquo;Go follow Mari&rdquo;</h3>
+        <p>Early on, your ads didn&rsquo;t say <i>buy this</i> — they said <b>go follow Mari</b>. You bought attention first and let the products catch up. Daily clips are that same play, still running.</p>
+      </article>
+      <article class="notice">
+        <div class="leaf-ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 4 10 4 19c0 .6.1 1 .2 1.4C5.6 14 10 9.4 16 7c-5 3.4-9 8-10.6 13.4.5.1 1.1.2 1.7.2C15.6 20.6 20 14.4 20 4Z" fill="#08482D"/></svg></div>
+        <h3>Sold out in 12 hours</h3>
+        <p>Greens restocked and sold out the same day — <b>$1M in sales in a day</b> — because the content never stopped. Bloom won on daily attention before it won on shelves.</p>
+      </article>
+      <article class="notice">
+        <div class="leaf-ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 4 10 4 19c0 .6.1 1 .2 1.4C5.6 14 10 9.4 16 7c-5 3.4-9 8-10.6 13.4.5.1 1.1.2 1.7.2C15.6 20.6 20 14.4 20 4Z" fill="#08482D"/></svg></div>
+        <h3>You build for the clip</h3>
+        <p>You&rsquo;ve said Bloom&rsquo;s big events are reverse-engineered for the content they produce. <b>The moments already exist.</b> They just need someone cutting them daily. That&rsquo;s me.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <span class="kicker">what i&rsquo;d actually do</span>
+    <h2>Daily clips of you, <span class="grn">feeding everything Bloom does.</span></h2>
+    <div class="plan">
+      <div class="plan-card now">
+        <div class="tag">right now</div>
+        <h3>Your best lines sit inside long videos</h3>
+        <ul>
+          <li>Podcast spots and talks expire after the episode drops</li>
+          <li>The arena-doors stuff reaches people <b>by accident</b>, through clippers like me</li>
+          <li>One big moment, then quiet until the next one</li>
+        </ul>
+      </div>
+      <div class="plan-card with">
+        <div class="tag">with me</div>
+        <h3>A clip of you, every single day</h3>
+        <ul>
+          <li>Your talks, podcasts and events cut into daily short-form, hook in the first two seconds</li>
+          <li>Winners get re-cut and reposted — what pops once, pops again</li>
+          <li>100+ drafts banked ahead, so school never breaks the streak</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="me">
+      <div>
+        <span class="kicker">why me</span>
+        <h2>17, three failed businesses in, <span class="grn">still swinging.</span></h2>
+        <p>I&rsquo;ve failed <b>3 businesses</b> and cold called over <b>5,000 businesses</b> trying to make one work. Clipping is the first thing that actually took off — <b>17k followers and 3.7M likes</b> — and your clips are some of the best performers on the whole page.</p>
+        <p>You&rsquo;re my number one inspiration in business. I&rsquo;m going to keep clipping you either way. I&rsquo;d just rather do it <b>for you.</b></p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="n">3</span><span class="t">businesses failed before this one worked</span></div>
+        <div class="fact"><span class="n">5,000+</span><span class="t">businesses cold called trying to make one work</span></div>
+        <div class="fact"><span class="n">daily</span><span class="t">posting cadence, with 100+ drafts banked behind it</span></div>
+        <div class="fact"><span class="n">129k</span><span class="t">likes and 1M+ views already earned on clips of you alone</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="ask" style="padding-top:10px">
+    <div class="ask">
+      <span class="kicker">the one ask</span>
+      <h2>Let me make you 3 free clips this week.</h2>
+      <p>No pitch beyond this page, no commitment. If they don&rsquo;t pop, you owe me nothing and I keep posting anyway. If they do — we talk.</p>
+      <span class="cta"><a href="#ask" id="yesBtn">Yes — make the 3 clips
+        <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></span>
+      <p class="sign"><b>Everett Denniston</b> · 17, Tenafly NJ<br>@manifestpositivity2 · 17k followers · 3.7M likes</p>
+    </div>
+  </section>
+
+</main>
+<footer>every phone up top is a real clip with its real numbers · <a href="#ask">back to the ask</a></footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(function(){ document.body.classList.add("ready"); });
+
+  /* ---- curved phone carousel ---- */
+  var band = document.getElementById("band");
+  var clips = [
+    ["56.7K","383.5K"],["28.1K","129.5K"],["15.5K","76.0K"],["11K","59.9K"],
+    ["6,425","35.3K"],["5,605","29.0K"],["5,326","33.7K"],["5,149","22.9K"],
+    ["3,869","23.3K"],["2,933","22.9K"],["2,086","13.0K"],["1,855","23.2K"],
+    ["1,820","10.4K"],["1,571","9,043"],["1,551","25.6K"],["1,319","9,408"],
+    ["1,230","9,320"],["1,054","7,155"]
+  ];
+  var N = clips.length, phones = [];
+  var heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#F4B7C4"/></svg>';
+  var eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5v13l11-6.5z" fill="#DAE7C7"/></svg>';
+  var play = '<span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l8-4.5z" fill="#fff"/></svg></span>';
+  /* Slot order around the loop: #1 dead centre on load, the next-highest
+     clips flanking it on both sides (evens to the right, odds to the left),
+     tapering down to #18 at the back of the loop. The page opens on the
+     biggest numbers, and scrolling walks down the rankings and back up. */
+  var order = [0,1,3,5,7,9,11,13,15,17,16,14,12,10,8,6,4,2];
+  order.forEach(function(ci){
+    var c = clips[ci], rank = ci + 1;
+    var el = document.createElement("div");
+    el.className = "phone";
+    var n = (rank < 10 ? "0" : "") + rank;
+    el.innerHTML = '<div class="art">' +
+      '<img src="assets/clip-' + n + '.jpg" alt="Clip of Greg LaVecchia from Everett\'s page: ' + c[0] + ' likes, ' + c[1] + ' views" draggable="false" decoding="async">' +
+      '<span class="rank">#' + rank + '</span>' + play +
+      '<div class="stats-panel">' +
+        '<div class="row">' + heart + '<span class="num">' + c[0] + '</span><span class="lab">likes</span></div>' +
+        '<div class="divider"></div>' +
+        '<div class="row">' + eye + '<span class="num">' + c[1] + '</span><span class="lab">views</span></div>' +
+      '</div></div>';
+    band.appendChild(el);
+    phones.push(el);
+  });
+
+  var offset = 0, velocity = 0, dragging = false, lastX = 0, lastT = 0;
+  var AUTO = 42; /* px per second, right to left */
+  var startT = performance.now(); /* hold still through the entrance, so it opens on the top clips */
+
+  function frame(now) {
+    var W = band.clientWidth, H = band.clientHeight;
+    var u = W > 820 ? W / 1440 : W / 640;
+    var pitch = 196 * u, loop = pitch * N, cx = W / 2, half = W * 0.49;
+    if (!dragging && !reduced) {
+      var dt = Math.min(0.05, (now - (frame.prev || now)) / 1000);
+      var auto = now - startT > 1700 ? AUTO : 0;
+      offset += auto * dt + velocity * dt;
+      velocity *= Math.pow(0.05, dt); /* coast decays ~95%/s */
+      if (Math.abs(velocity) < 1) velocity = 0;
+    }
+    frame.prev = now;
+    for (var i = 0; i < N; i++) {
+      var t = ((i * pitch - offset) % loop + loop) % loop;
+      if (t > loop / 2) t -= loop;
+      var x = cx + t * (1 + 0.083 * Math.pow(t / half, 2));
+      var d = Math.min(1.15, Math.abs(x - cx) / half);
+      var w = (170 + 48 * d * d) * u;
+      function edgeH(ex) {
+        var q = Math.min(1.15, Math.abs(ex - cx) / half);
+        return (280 + 92 * Math.pow(q, 2.6)) * u;
+      }
+      var hL = edgeH(x - w / 2), hR = edgeH(x + w / 2);
+      var h = Math.max(hL, hR);
+      var cy = H / 2 - 12 * d * d * u;
+      var el = phones[i];
+      el.style.width = w + "px";
+      var cw = Math.round(w);
+      if (el._cw !== cw) { el._cw = cw; el.style.setProperty("--cw", cw + "px"); }
+      el.style.height = h + "px";
+      el.style.transform = "translate3d(" + (x - w / 2) + "px," + (cy - h / 2) + "px,0)";
+      var r = Math.min(16 * u + 6, w * 0.09);
+      var tL = (h - hL) / 2, tR = (h - hR) / 2, bL = h - tL, bR = h - tR;
+      el.style.clipPath = "polygon(" +
+        r + "px " + (tL + (tR - tL) * r / w) + "px," +
+        (w - r) + "px " + (tR + (tL - tR) * r / w) + "px," +
+        w + "px " + (tR + r) + "px," +
+        w + "px " + (bR - r) + "px," +
+        (w - r) + "px " + (bR + (bL - bR) * r / w) + "px," +
+        r + "px " + (bL + (bR - bL) * r / w) + "px," +
+        "0 " + (bL - r) + "px, 0 " + (tL + r) + "px)";
+      el.style.zIndex = String(100 - Math.round(d * 50));
+      el.style.opacity = d > 1.08 ? "0" : "1";
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  band.addEventListener("pointerdown", function(e){
+    dragging = true; velocity = 0;
+    lastX = e.clientX; lastT = performance.now();
+    band.classList.add("dragging");
+    try { band.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  band.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var dx = e.clientX - lastX, now = performance.now();
+    offset -= dx;
+    var dt = Math.max(1, now - lastT) / 1000;
+    velocity = -dx / dt;
+    lastX = e.clientX; lastT = now;
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    band.classList.remove("dragging");
+    if (Math.abs(velocity) > 1400) velocity = 1400 * Math.sign(velocity);
+  }
+  band.addEventListener("pointerup", endDrag);
+  band.addEventListener("pointercancel", endDrag);
+
+  /* ---- scroll reveals ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.05, rootMargin: "320px 0px" });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* ---- the yes button: in-page confirmation (no fake send) ---- */
+  var yes = document.getElementById("yesBtn");
+  yes.addEventListener("click", function(e){
+    e.preventDefault();
+    yes.textContent = "Bet. First clip this week — check your messages.";
+    yes.style.pointerEvents = "none";
+  });
+})();
+</script>
+</body>
+</html>
